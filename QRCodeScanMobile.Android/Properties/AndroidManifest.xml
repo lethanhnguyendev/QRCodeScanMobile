@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="3" android:versionName="1.2" package="com.companyname.qrcodescanmobile" android:installLocation="preferExternal">
+	<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
+	<application android:label="Barcode scanner inventory" android:theme="@style/MainTheme" android:icon="@drawable/icon"> 
+		// add quảng cáo admob
+		<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-1502223777597187~5545005256" /></application> 
+	//Các quyền đọc ghi dữ liệu bộ nhớ trong
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" /><uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /><uses-permission android:name="android.permission.VIBRATE" /><uses-permission android:name="android.permission.FLASHLIGHT" /><uses-permission android:name="android.permission.CAMERA" /><uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+
+
+
+	//Quyền mở trình duyệt truy cập vào web
+	<queries><intent><action android:name="android.intent.action.VIEW" /><data android:scheme="http" /></intent><intent><action android:name="android.intent.action.VIEW" /><data android:scheme="https" /></intent></queries></manifest>

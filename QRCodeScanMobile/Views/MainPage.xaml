@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QRCodeScanMobile.Views.MainPage"
+             
+             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"              
+             xmlns:dxcv="http://schemas.devexpress.com/xamarin/2014/forms/collectionview"
+             xmlns:dxe="http://schemas.devexpress.com/xamarin/2014/forms/editors"  
+             xmlns:controls="clr-namespace:MarcTron.Plugin.Controls;assembly=Plugin.MtAdmob"  
+             xmlns:resx="clr-namespace:QRCodeScanMobile.Resx" 
+             BackgroundImageSource="backgroundddd.jpg"
+            
+              >
+   
+
+    <ContentPage.Content> 
+
+            <xct:TabView  
+                TabStripPlacement="Top"                 
+                TabStripHeight="60"
+                      
+                TabIndicatorColor="Brown"
+                IsSwipeEnabled="True"
+                SelectionChanged="TabView_SelectionChanged"
+                 TabStripBackgroundColor="#FFC107" 
+                x:Name="tabviewmain"
+                  > 
+              
+                
+                <xct:TabViewItem
+                     Text="{x:Static resx:AppResources.Scan}"
+                     FontAttributes="Bold"
+                      TextColor="CornflowerBlue"               
+                      Icon="barcodescannertap.png"  VerticalOptions="Center" >
+
+
+                <ScrollView>
+                    
+                    
+                <Frame VerticalOptions="Center" BackgroundColor="#F9FBE7" HasShadow="True" Margin="20" CornerRadius="30" BorderColor="Brown">
+                    <StackLayout>
+
+
+                        <Image HorizontalOptions="Center" Source="barcodescannertap.png"/>
+
+
+
+                        <Grid ColumnDefinitions="*,Auto">
+                                <dxe:TextEdit Grid.Column="0" TextColor="Blue" TextFontAttributes="Bold" x:Name="txtidqrcode" LabelText="{x:Static resx:AppResources.IdQrcode}"/>
+                                <Button Grid.Column="1" HorizontalOptions="Center" x:Name="btnscan" Clicked="btnscan_Clicked"  BackgroundColor="CornflowerBlue" BorderColor="Brown" BorderWidth="3" ImageSource="barcodescan.png"   />
+                            </Grid> 
+                        <dxe:TextEdit  x:Name="txtitemname" LabelText="{x:Static resx:AppResources.ItemName}"/>
+                        <dxe:TextEdit  x:Name="txtamount" Keyboard="Numeric" Text="1" LabelText="{x:Static resx:AppResources.Amount}"/>
+
+                        <dxe:TextEdit HelpText="{x:Static resx:AppResources.Noticeusername}" 
+                                      TextChanged="txtusername_TextChanged" 
+                                      x:Name="txtusername" 
+                                      LabelText="{x:Static resx:AppResources.UserName}"
+                                      TextColor="red"
+                                      LabelFontSize="15"  />
+                        <controls:MTAdView    ></controls:MTAdView>
+
+                        <Button HorizontalOptions="End" x:Name="btnsave" Clicked="btnsave_Clicked" BorderColor="CornflowerBlue" BorderWidth="5"  BackgroundColor="PaleGoldenrod" CornerRadius="10"   ImageSource="save.png"    />
+ 
+                        </StackLayout>
+
+                    </Frame>
+                </ScrollView>
+            </xct:TabViewItem> 
+
+                <xct:TabViewItem
+                       Icon="packagetap.png"
+                       TextColor="ForestGreen"
+
+                       Text="{x:Static resx:AppResources.ItemScaned}"
+                    FontAttributes="Bold"  >
+                         <StackLayout   Margin="10">
+
+
+                             
+                        <Grid Margin="5" ColumnDefinitions="*,*"   HorizontalOptions="Center"  >
+                             
+                            
+                        <Button Grid.Column="0" x:Name="btndeleteall"   Clicked="btndeleteall_Clicked" HorizontalOptions="Start"    ImageSource="deleteall.png" Text="{x:Static resx:AppResources.ClearAll}"/>
+  
+
+                        <Button Grid.Column="1" x:Name="btnexportexcel"   Clicked="btnexportexcel_Clicked" HorizontalOptions="End"   ImageSource="exportexcel.png" Text="{x:Static resx:AppResources.ReporttoExcel}"/>
+                        </Grid>
+
+                    <controls:MTAdView></controls:MTAdView>
+
+
+                    <Label  HorizontalOptions="Center" FontSize="15"  x:Name="lblcountitems"  FontAttributes="Bold" Text="{x:Static resx:AppResources.CountItems}"/> 
+                    <Label  HorizontalOptions="Center" FontSize="15" TextColor="Red" FontAttributes="Bold" Text="{x:Static resx:AppResources.Deleteeachitem}"/>
+                        
+                      <dxcv:DXCollectionView  SelectionMode="None" Tap="collectiondsitem_Tap"   x:Name="collectiondsitem"  >
+                        <dxcv:DXCollectionView.ItemTemplate  >
+
+                                    <DataTemplate >
+ 
+
+                                    <Frame Margin="5" BorderColor="Black" CornerRadius="5">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackLayout Grid.Column="0" Margin="10">
+                                                <Label TextColor="Red" Text="{Binding Time}"/>
+                                                <Label TextColor="Orange" Text="{Binding BarCode}"/>
+                                            <Label TextColor="Green" Text="{Binding ItemName}"/>
+                                            <Label TextColor="Green" Text="{Binding Amount}"/>
+                                            <Label TextColor="Blue" FontAttributes="Bold" Text="{Binding UserName}"/>
+ 
+                                        </StackLayout>
+                                        <Image Grid.Column="1" Source="delete.png"/>
+                                        </Grid>
+                                    </Frame>
+
+ 
+                            </DataTemplate>
+                                </dxcv:DXCollectionView.ItemTemplate>
+                            </dxcv:DXCollectionView> 
+                        </StackLayout> 
+                </xct:TabViewItem> 
+                
+                <xct:TabViewItem
+                    Text="{x:Static resx:AppResources.Settings}"
+                    TextColor="IndianRed"
+                    FontAttributes="Bold"
+                    Icon="settingstap.png"> 
+                <ScrollView>
+                    <StackLayout  Margin="20" > 
+                        <StackLayout Orientation="Horizontal">
+                            <Label FontSize="20" Text="{x:Static resx:AppResources.ChoseLanguage}"/>
+                            <ImageButton x:Name="btnenglish" BackgroundColor="Transparent" Clicked="btnenglish_Clicked" Source="english.png"/>
+                            <ImageButton x:Name="btnvietnam" BackgroundColor="Transparent" Clicked="btnvietnam_Clicked"  Source="vietnam.png"/> 
+                        </StackLayout>
+                        <controls:MTAdView    ></controls:MTAdView>
+
+                        <Label FontSize="15"  Text="{x:Static resx:AppResources.PermisisonNotice}"/>
+                        <Grid HorizontalOptions="Start" RowDefinitions="*,*,*" ColumnDefinitions="*,*,*"   > 
+                            <Grid.Resources>
+                                <ResourceDictionary>
+                                    <Style TargetType="Label">
+                                        <Setter Property="FontSize" Value="15"/>
+                                    </Style>
+                                </ResourceDictionary>
+                            </Grid.Resources> 
+                            <Label Grid.Row="0" Text="Camera:"/>
+                            <Label Grid.Row="1" Text="Internet:"/>
+                            <Label x:Name="lblcamerapermisition" Grid.Row="0" Grid.Column="1" Text="-"/>
+                            <Label x:Name="lblinternetpermisstion" Grid.Row="1" Grid.Column="1" Text="-"/>
+                            <ImageButton WidthRequest="70"  Grid.Column="2" Grid.Row="0" Grid.RowSpan="2"  Source="permission.png" BackgroundColor="Transparent"     Clicked="SimpleButtonPermisitionInfor_Clicked"   /> 
+                        </Grid>
+
+
+
+
+                        <Label></Label>
+
+                       <Label HorizontalTextAlignment="Center" FontSize="20" TextColor="Red" Text="{x:Static resx:AppResources.FreeversionNotice}"/> 
+                             
+                             
+                    <dxe:SimpleButton FontSize="30" Clicked="SimpleButtonWebsite_Clicked" PressedBackgroundColor="Transparent" PressedTextColor="Red" BackgroundColor="Transparent" TextColor="Blue" Text="www.nguyenlethanh.com"/>
+
+
+                    <Label HorizontalTextAlignment="Center" FontSize="15"   Text="{x:Static resx:AppResources.VisitCHPlay}"/>
+
+                    <Button  HorizontalOptions="Center"   BackgroundColor="Transparent"   ImageSource="chplay.png"  Clicked="SimpleButtonGoogleplay_Clicked"   />
+
+ 
+
+
+                    </StackLayout>
+          </ScrollView>
+            </xct:TabViewItem> 
+             </xct:TabView> 
+    </ContentPage.Content>
+</ContentPage>

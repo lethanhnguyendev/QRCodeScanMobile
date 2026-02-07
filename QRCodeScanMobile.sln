@@ -1,0 +1,35 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.33414.496
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QRCodeScanMobile.Android", "QRCodeScanMobile.Android\QRCodeScanMobile.Android.csproj", "{3BD93524-5890-4379-8518-442483E5E674}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QRCodeScanMobile", "QRCodeScanMobile\QRCodeScanMobile.csproj", "{1B4EDA5E-79ED-4EE0-8AAA-0790E6662637}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3BD93524-5890-4379-8518-442483E5E674}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3BD93524-5890-4379-8518-442483E5E674}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3BD93524-5890-4379-8518-442483E5E674}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{3BD93524-5890-4379-8518-442483E5E674}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3BD93524-5890-4379-8518-442483E5E674}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3BD93524-5890-4379-8518-442483E5E674}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{1B4EDA5E-79ED-4EE0-8AAA-0790E6662637}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B4EDA5E-79ED-4EE0-8AAA-0790E6662637}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B4EDA5E-79ED-4EE0-8AAA-0790E6662637}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{1B4EDA5E-79ED-4EE0-8AAA-0790E6662637}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B4EDA5E-79ED-4EE0-8AAA-0790E6662637}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B4EDA5E-79ED-4EE0-8AAA-0790E6662637}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0A1D17BB-5529-4374-88B3-22333C6C5BEB}
+	EndGlobalSection
+EndGlobal

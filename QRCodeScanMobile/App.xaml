@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QRCodeScanMobile.App"
+              xmlns:dxe="clr-namespace:DevExpress.XamarinForms.Editors;assembly=DevExpress.XamarinForms.Editors"
+             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"  
+              xmlns:controls="clr-namespace:MarcTron.Plugin.Controls;assembly=Plugin.MtAdmob" 
+             
+             >
+    <Application.Resources>
+        <ResourceDictionary>
+            <Style TargetType="dxe:SimpleButton">
+                <Setter Property="BackgroundColor" Value="#c38452"/> 
+                 <Setter Property="PressedBackgroundColor" Value="#FFECB3"/>
+                <Setter Property="CornerRadius" Value="10"/>
+                <Setter Property="TextColor" Value="LightGoldenrodYellow"/>
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="FontFamily" Value="Roboto" />
+            </Style>
+
+
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#c38452"/> 
+                <Setter Property="CornerRadius" Value="10"/>
+                <Setter Property="TextColor" Value="#FFECB3"/>
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="FontFamily" Value="Roboto" />
+
+            </Style>
+
+
+            <Style TargetType="dxe:TextEdit">
+                <Setter Property="TextFontFamily" Value="Roboto" />
+            </Style>
+
+
+            <Style TargetType="dxe:AutoCompleteEdit">
+                <Setter Property="TextFontFamily" Value="Roboto" />
+            </Style>
+ 
+
+         
+ 
+            
+            <Style TargetType="NavigationPage">
+                <Setter Property="BarBackgroundColor" Value="#FFC107"/>
+                <Setter Property="BarTextColor" Value="#FFECB3"/>
+                <Setter Property="BackgroundColor" Value="#e3f0d3"/>
+
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="VerticalOptions" Value="Center"/>
+                <Setter Property="TextColor" Value="#9E6F21"/>
+                <Setter Property="FontFamily" Value="Roboto" />
+
+            </Style>
+
+
+
+            <Style TargetType="controls:MTAdView">
+                <Setter Property="HeightRequest">
+                    <Setter.Value>
+                        <x:OnIdiom Phone="50" Tablet="90"></x:OnIdiom>
+                    </Setter.Value>
+                </Setter>
+
+                <Setter Property="AdsId"  Value="ca-app-pub-1502223777597187/1646956991"/>
+
+            </Style> 
+        </ResourceDictionary>
+
+
+
+    </Application.Resources>
+</Application>
